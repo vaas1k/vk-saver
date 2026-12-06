@@ -51,7 +51,7 @@ jobs:
           tar -xzf gitleaks.tgz -C bin gitleaks
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
 
-      - uses: taiki-e/install-action@4a76afe23f9e08d2d9550fb56e556444e8611d21 # v2.90.4
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
           tool: cargo-audit@0.23.0,cargo-deny@0.21.0
 
@@ -128,27 +128,27 @@ jobs:
             echo "SARIF upload to Code scanning skipped: the repository is private." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         if: ${{ !cancelled() && steps.repo.outputs.private == 'false' && github.event.pull_request.head.repo.fork != true }}
         with:
           sarif_file: reports/trivy.sarif
           category: trivy
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         if: ${{ !cancelled() && steps.repo.outputs.private == 'false' && github.event.pull_request.head.repo.fork != true }}
         with:
           sarif_file: reports/gitleaks.sarif
           category: gitleaks
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         if: ${{ !cancelled() && steps.repo.outputs.private == 'false' && github.event.pull_request.head.repo.fork != true }}
         with:
           sarif_file: reports/zizmor.sarif
           category: zizmor
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         if: ${{ !cancelled() && steps.repo.outputs.private == 'false' && github.event.pull_request.head.repo.fork != true }}
         with:
           sarif_file: reports/clippy.sarif
           category: clippy
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         if: ${{ !cancelled() && steps.repo.outputs.private == 'false' && github.event.pull_request.head.repo.fork != true }}
         with:
           sarif_file: reports/semgrep.sarif
