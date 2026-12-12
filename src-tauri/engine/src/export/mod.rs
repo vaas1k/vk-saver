@@ -360,7 +360,8 @@ mod tests {
         let outside = tmpdir("state-inner-outside");
         let victim = outside.join("victim.txt");
         std::fs::write(&victim, b"keep").unwrap();
-        let cases: [(&str, &dyn Fn(&Path)); 3] = [
+        type Case<'a> = (&'a str, &'a dyn Fn(&Path));
+        let cases: [Case<'_>; 3] = [
             ("originals", &|s| {
                 symlink(&outside, s.join("originals")).unwrap()
             }),

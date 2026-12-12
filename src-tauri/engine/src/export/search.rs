@@ -54,7 +54,7 @@ fn text_of(bytes: &[u8]) -> String {
                     break;
                 }
             }
-            while let Some(nc) = chars.next() {
+            for nc in chars.by_ref() {
                 if nc == '>' {
                     break;
                 }

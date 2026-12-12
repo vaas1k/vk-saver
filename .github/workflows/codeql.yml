@@ -32,8 +32,10 @@ jobs:
         if: matrix.language == 'javascript-typescript'
         run: npm ci
 
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         if: matrix.language == 'rust'
+        with:
+          toolchain: stable
 
       # The engine is the platform-independent crate; the tauri shell needs gtk/webkit2gtk.
       - name: Install Rust build deps

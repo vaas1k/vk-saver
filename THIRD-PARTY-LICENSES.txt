@@ -605,18 +605,18 @@ erased-serde 0.4.11 (LICENSE-MIT)
 fastrand 2.5.0 (LICENSE-MIT)
 itoa 1.0.19 (LICENSE-MIT)
 once_cell 1.21.4 (LICENSE-MIT)
-pin-project-lite 0.2.17 (LICENSE-MIT)
+pin-project-lite 0.2.19 (LICENSE-MIT)
 proc-macro2 1.0.107 (LICENSE-MIT)
 quote 1.0.47 (LICENSE-MIT)
 rustc-hash 2.1.3 (LICENSE-MIT)
 rustversion 1.0.23 (LICENSE-MIT)
 semver 1.0.28 (LICENSE-MIT)
-serde 1.0.229 (LICENSE-MIT)
+serde 1.0.230 (LICENSE-MIT)
 serde-untagged 0.1.9 (LICENSE-MIT)
-serde_core 1.0.229 (LICENSE-MIT)
-serde_derive 1.0.229 (LICENSE-MIT)
+serde_core 1.0.230 (LICENSE-MIT)
+serde_derive 1.0.230 (LICENSE-MIT)
 serde_derive_internals 0.29.1 (LICENSE-MIT)
-serde_json 1.0.154 (LICENSE-MIT)
+serde_json 1.0.157 (LICENSE-MIT)
 serde_repr 0.1.21 (LICENSE-MIT)
 servo_arc 0.4.3 (LICENSE-MIT)
 syn 2.0.119 (LICENSE-MIT)
@@ -761,12 +761,12 @@ quote 1.0.47 (LICENSE-APACHE)
 rustc-hash 2.1.3 (LICENSE-APACHE)
 rustversion 1.0.23 (LICENSE-APACHE)
 semver 1.0.28 (LICENSE-APACHE)
-serde 1.0.229 (LICENSE-APACHE)
+serde 1.0.230 (LICENSE-APACHE)
 serde-untagged 0.1.9 (LICENSE-APACHE)
-serde_core 1.0.229 (LICENSE-APACHE)
-serde_derive 1.0.229 (LICENSE-APACHE)
+serde_core 1.0.230 (LICENSE-APACHE)
+serde_derive 1.0.230 (LICENSE-APACHE)
 serde_derive_internals 0.29.1 (LICENSE-APACHE)
-serde_json 1.0.154 (LICENSE-APACHE)
+serde_json 1.0.157 (LICENSE-APACHE)
 serde_repr 0.1.21 (LICENSE-APACHE)
 syn 2.0.119 (LICENSE-APACHE)
 syn 3.0.10 (LICENSE-APACHE)
@@ -974,7 +974,7 @@ filetime 0.2.29 (LICENSE-APACHE)
 find-msvc-tools 0.1.15 (LICENSE-APACHE)
 flate2 1.1.11 (LICENSE-APACHE)
 fnv 1.0.7 (LICENSE-APACHE)
-form_urlencoded 1.2.2 (LICENSE-APACHE)
+form_urlencoded 1.2.3 (LICENSE-APACHE)
 fs4 1.1.0 (LICENSE-APACHE)
 glob 0.3.4 (LICENSE-APACHE)
 hashbrown 0.12.3 (LICENSE-APACHE)
@@ -1017,7 +1017,7 @@ string_cache 0.9.0 (LICENSE-APACHE)
 string_cache_codegen 0.6.1 (LICENSE-APACHE)
 tendril 0.5.1 (LICENSE-APACHE)
 unicode-segmentation 1.13.3 (LICENSE-APACHE)
-url 2.5.8 (LICENSE-APACHE)
+url 2.5.9 (LICENSE-APACHE)
 uuid 1.29.2 (LICENSE-APACHE)
 vcpkg 0.2.15 (LICENSE-APACHE)
 version_check 0.9.5 (LICENSE-APACHE)
@@ -3168,7 +3168,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-cookie 0.18.2 (LICENSE-APACHE)
+cookie 0.18.4 (LICENSE-APACHE)
 ==============================================================================
 
 Apache License
@@ -3375,7 +3375,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ==============================================================================
-cookie 0.18.2 (LICENSE-MIT)
+cookie 0.18.4 (LICENSE-MIT)
 ==============================================================================
 
 Copyright (c) 2017 Sergio Benitez
@@ -6219,7 +6219,7 @@ fdeflate 0.3.7 (LICENSE-APACHE)
 miniz_oxide 0.8.9 (LICENSE-APACHE.md)
 miniz_oxide 0.9.1 (LICENSE-APACHE.md)
 num-conv 0.2.2 (LICENSE-Apache)
-pin-project-lite 0.2.17 (LICENSE-APACHE)
+pin-project-lite 0.2.19 (LICENSE-APACHE)
 raw-window-handle 0.6.2 (LICENSE-APACHE.md)
 simdutf8 0.1.5 (LICENSE-Apache)
 sync_wrapper 1.0.2 (LICENSE)
@@ -6530,7 +6530,7 @@ the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 
 ==============================================================================
-form_urlencoded 1.2.2 (LICENSE-MIT)
+form_urlencoded 1.2.3 (LICENSE-MIT)
 ==============================================================================
 
 Copyright (c) 2013-2016 The rust-url developers
@@ -7827,7 +7827,7 @@ SOFTWARE.
 ==============================================================================
 idna 1.1.0 (LICENSE-MIT)
 percent-encoding 2.3.2 (LICENSE-MIT)
-url 2.5.8 (LICENSE-MIT)
+url 2.5.9 (LICENSE-MIT)
 ==============================================================================
 
 Copyright (c) 2013-2025 The rust-url developers
