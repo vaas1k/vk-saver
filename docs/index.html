@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VK Saver</title>
+<meta name="description" content="Offline copy of your VK data archive: downloads photos and voice messages locally on Windows and macOS.">
+<style>
+  :root {
+    --bg: #f7f7fa; --fg: #1b1b1f; --muted: #5d5e66; --card: #ffffff;
+    --line: #e2e2e8; --accent: #0077ff; --accent-hover: #0066db; --accent-fg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121316; --fg: #e4e2e6; --muted: #a5a6ad; --card: #1c1d21;
+      --line: #2e2f35; --accent: #60a5fa; --accent-hover: #93c5fd; --accent-fg: #121316;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-size: 1.9rem; margin: 0; }
+  h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+  p, li { color: var(--fg); }
+  .pitch { font-size: 1.1rem; color: var(--muted); margin: 8px 0 20px; }
+  .toggle { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: 0 0 auto; }
+  .toggle button {
+    border: 0; background: transparent; color: var(--fg); padding: 6px 12px;
+    font: inherit; font-size: .9rem; cursor: pointer;
+  }
+  .toggle button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+  .downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .download {
+    display: inline-block; background: var(--accent); color: var(--accent-fg);
+    padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none;
+    transition: background 0.15s ease;
+  }
+  .download:hover { background: var(--accent-hover); }
+  .download-alt {
+    display: inline-block; background: var(--card); color: var(--fg);
+    border: 1px solid var(--line); padding: 11px 18px; border-radius: 999px;
+    font-weight: 600; text-decoration: none;
+  }
+  .download-alt:hover { border-color: var(--accent); }
+  .download:focus-visible, .download-alt:focus-visible, .toggle button:focus-visible {
+    outline: 3px solid var(--fg); outline-offset: 2px;
+  }
+  .note {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; font-size: .95rem; color: var(--muted);
+  }
+  ol, ul { padding-left: 1.3em; }
+  code {
+    font-size: .9em; background: var(--card); border: 1px solid var(--line);
+    border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere;
+  }
+  footer { margin-top: 40px; color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  html[data-lang="en"] [data-l="ru"], html[data-lang="ru"] [data-l="en"] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>VK Saver</h1>
+    <div class="toggle" role="group" aria-label="Language">
+      <button type="button" data-set="ru" aria-pressed="true">RU</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <p class="pitch" data-l="ru">Делает архив данных ВКонтакте пригодным для чтения без интернета — на Windows и macOS.</p>
+  <p class="pitch" data-l="en">Makes your VK data archive readable offline on Windows and macOS.</p>
+
+  <div class="downloads" data-l="ru">
+    <a class="download" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver-setup.exe">Windows 10/11 (4,5 МБ)</a>
+    <a class="download" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver-macos-arm64.dmg">macOS Apple Silicon (7 МБ)</a>
+    <a class="download-alt" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver.exe">Portable .exe (16 МБ)</a>
+  </div>
+  <div class="downloads" data-l="en">
+    <a class="download" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver-setup.exe">Windows 10/11 (4.5 MB)</a>
+    <a class="download" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver-macos-arm64.dmg">macOS Apple Silicon (7 MB)</a>
+    <a class="download-alt" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver.exe">Portable .exe (16 MB)</a>
+  </div>
+
+  <p data-l="ru">Актуальный релиз <code>v1.1.1</code> и контрольные суммы <code>SHA256SUMS.txt</code>: <a href="https://github.com/vaas1k/vk-saver/releases/latest">GitHub Releases</a>.</p>
+  <p data-l="en">Latest release <code>v1.1.1</code> and <code>SHA256SUMS.txt</code> checksums: <a href="https://github.com/vaas1k/vk-saver/releases/latest">GitHub Releases</a>.</p>
+
+  <div class="note" data-l="ru">
+    Файлы не подписаны коммерческими сертификатами:
+    в Windows SmartScreen нажмите <strong>«Подробнее» → «Выполнить в любом случае»</strong>;
+    на macOS при блокировке Gatekeeper выполните <code>xattr -cr /Applications/vk-saver.app</code>.
+  </div>
+  <div class="note" data-l="en">
+    Binaries are unsigned:
+    on Windows SmartScreen click <strong>More info → Run anyway</strong>;
+    on macOS, if Gatekeeper blocks launch, run <code>xattr -cr /Applications/vk-saver.app</code>.
+  </div>
+
+  <h2 data-l="ru">Как это работает</h2>
+  <h2 data-l="en">How it works</h2>
+  <p data-l="ru">По запросу ВКонтакте выдаёт архив ваших данных: HTML-страницы с перепиской и фотографиями. Сами фото и голосовые сообщения в нём лежат ссылками на серверы ВК, которые со временем перестают открываться. VK Saver скачивает файлы по этим ссылкам, складывает рядом со страницами и переписывает ссылки на локальные копии. Программа не входит в аккаунт, не спрашивает логин, пароль или токен — всё работает локально на вашем компьютере.</p>
+  <p data-l="en">When you request your VK data archive, VK exports HTML pages referencing photos and voice messages hosted on VK servers—links that eventually break. VK Saver downloads those files alongside the HTML pages and rewrites the links to point to local copies. It never logs in and never asks for your password or token; everything stays on your computer.</p>
+
+  <h2 data-l="ru">Как пользоваться</h2>
+  <h2 data-l="en">How to use</h2>
+  <ol data-l="ru">
+    <li>Запросите архив данных во ВКонтакте по инструкции <a href="https://vk.ru/faq18145?lang=ru">vk.ru/faq18145</a> (отметьте сообщения и фотографии). Распаковывать ZIP необязательно.</li>
+    <li>Скачайте и запустите VK Saver для своей системы (Windows или macOS arm64).</li>
+    <li>Нажмите <strong>«Выбрать ZIP»</strong> (или <strong>«Выбрать папку»</strong>, если архив уже распакован).</li>
+    <li>На экране <strong>«Что найдено»</strong> отметьте нужные чаты (доступны фильтры «Все / Личные / Беседы»).</li>
+    <li>Нажмите <strong>«Скачать»</strong>. Процесс можно остановить и продолжить позже кнопкой <strong>«Докачать»</strong>.</li>
+    <li>На экране <strong>«Готово»</strong> нажмите <strong>«Открыть архив в браузере»</strong>. Список нескачиваемых видео и документов лежит в <code>vk-saver/report.html</code>.</li>
+  </ol>
+  <ol data-l="en">
+    <li>Request your VK data archive via <a href="https://vk.ru/faq18145?lang=en">vk.ru/faq18145</a> (select messages and photos). You don't need to unzip it first.</li>
+    <li>Download and launch VK Saver for Windows or macOS (Apple Silicon).</li>
+    <li>Click <strong>Select ZIP</strong> (or <strong>Select folder</strong> if already extracted).</li>
+    <li>Review the discovered file count and size, and pick which chats to download.</li>
+    <li>Click <strong>Download</strong>. You can pause anytime and resume later.</li>
+    <li>Open the offline archive right in your browser. Videos and documents are listed with links in <code>vk-saver/report.html</code>.</li>
+  </ol>
+
+  <h2 data-l="ru">Как вернуть всё назад</h2>
+  <h2 data-l="en">Restoring originals</h2>
+  <p data-l="ru">Исходные HTML-страницы сохраняются без изменений в <code>vk-saver/originals/</code>. Кнопка <strong>«Вернуть исходные страницы»</strong> на экране «Готово» восстанавливает их на место; скачанные файлы при этом остаются на диске.</p>
+  <p data-l="en">Original HTML pages are preserved untouched in <code>vk-saver/originals/</code>. Use the restore button on the Done screen to put them back while keeping your downloaded media files.</p>
+
+  <footer>
+    <p data-l="ru">Исходный код: <a href="https://github.com/vaas1k/vk-saver">github.com/vaas1k/vk-saver</a> · Лицензия: <a href="https://github.com/vaas1k/vk-saver/blob/main/LICENSE">MIT</a> · <a href="https://github.com/vaas1k/vk-saver/blob/main/THIRD-PARTY-NOTICES.md">Сторонние лицензии</a></p>
+    <p data-l="en">Source code: <a href="https://github.com/vaas1k/vk-saver">github.com/vaas1k/vk-saver</a> · License: <a href="https://github.com/vaas1k/vk-saver/blob/main/LICENSE">MIT</a> · <a href="https://github.com/vaas1k/vk-saver/blob/main/THIRD-PARTY-NOTICES.md">Third-party notices</a></p>
+  </footer>
+</main>
+<script>
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.documentElement.dataset.lang = l;
+    document.querySelectorAll('.toggle button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.set === l));
+    });
+  }
+  document.querySelectorAll('.toggle button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.set); });
+  });
+  setLang((navigator.language || 'ru').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');
+</script>
+</body>
+</html>
