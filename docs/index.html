@@ -1,153 +1,718 @@
 <!doctype html>
-<html lang="ru" data-lang="ru">
+<html lang="ru" data-lang="ru" data-ether-theme="day">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VK Saver</title>
-<meta name="description" content="Offline copy of your VK data archive: downloads photos and voice messages locally on Windows and macOS.">
-<style>
-  :root {
-    --bg: #f7f7fa; --fg: #1b1b1f; --muted: #5d5e66; --card: #ffffff;
-    --line: #e2e2e8; --accent: #0077ff; --accent-hover: #0066db; --accent-fg: #ffffff;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #121316; --fg: #e4e2e6; --muted: #a5a6ad; --card: #1c1d21;
-      --line: #2e2f35; --accent: #60a5fa; --accent-hover: #93c5fd; --accent-fg: #121316;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VK Saver — vaas1k</title>
+  <meta name="description" content="Offline copy of your VK data archive: downloads photos and voice messages locally on Windows and macOS.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('vaas1k_ether_theme');
+        if (t === 'night' || t === 'day') {
+          document.documentElement.setAttribute('data-ether-theme', t);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-ether-theme', 'night');
+        }
+      } catch (e) {}
+      var l = (navigator.language || 'ru').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en';
+      document.documentElement.lang = l;
+      document.documentElement.dataset.lang = l;
+    })();
+  </script>
+  <style>
+    :root,
+    :root[data-ether-theme='day'] {
+      color-scheme: light;
+      --bg: #e4ebe7;
+      --surface: rgba(248, 251, 249, 0.76);
+      --surface-strong: rgba(249, 252, 250, 0.88);
+      --header-bg: rgba(246, 250, 247, 0.82);
+      --text: #34473f;
+      --muted: #586f65;
+      --faint: #788f85;
+      --line: rgba(34, 88, 63, 0.17);
+      --line-hover: rgba(35, 134, 92, 0.27);
+      --glass-edge: rgba(255, 255, 255, 0.55);
+      --glass-sheen: linear-gradient(155deg, rgba(248, 252, 249, 0.82) 0%, rgba(238, 245, 241, 0.62) 100%);
+      --card-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%2323724e' stroke-opacity='.035' stroke-width='1'%3E%3Cpath d='M-20 42c60-28 115 34 185 4s85-22 105 8'/%3E%3Cpath d='M-20 118c72-32 125 38 190 6s75-24 95 10'/%3E%3Cpath d='M-20 190c64-26 118 32 182 4s82-20 100 8'/%3E%3C/g%3E%3C/svg%3E");
+      --accent: #318261;
+      --accent-2: #c98163;
+      --accent-ink: #f4faf7;
+      --btn-primary-bg: linear-gradient(135deg, #358665, #4ba07a);
+      --btn-primary-ink: #f4faf7;
+      --snow-a: rgba(98, 152, 148, 0.62);
+      --snow-b: rgba(126, 168, 186, 0.56);
+      --snow-c: rgba(255, 255, 255, 0.88);
+      --snow-stroke: rgba(74, 124, 122, 0.45);
+      --blob-a: rgba(114, 212, 166, 0.19);
+      --blob-b: rgba(244, 194, 152, 0.17);
+      --card-shadow: 0 10px 24px rgba(24, 58, 43, 0.06);
+      --code-bg: rgba(24, 58, 43, 0.06);
+      --warn-bg: rgba(224, 166, 120, 0.13);
+      --warn-border: rgba(201, 129, 99, 0.28);
+      --warn-text: #855236;
+      --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
     }
-  }
-  * { box-sizing: border-box; }
-  html { color-scheme: light dark; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  h1 { font-size: 1.9rem; margin: 0; }
-  h2 { font-size: 1.2rem; margin: 32px 0 8px; }
-  p, li { color: var(--fg); }
-  .pitch { font-size: 1.1rem; color: var(--muted); margin: 8px 0 20px; }
-  .toggle { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: 0 0 auto; }
-  .toggle button {
-    border: 0; background: transparent; color: var(--fg); padding: 6px 12px;
-    font: inherit; font-size: .9rem; cursor: pointer;
-  }
-  .toggle button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
-  .downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-  .download {
-    display: inline-block; background: var(--accent); color: var(--accent-fg);
-    padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none;
-    transition: background 0.15s ease;
-  }
-  .download:hover { background: var(--accent-hover); }
-  .download-alt {
-    display: inline-block; background: var(--card); color: var(--fg);
-    border: 1px solid var(--line); padding: 11px 18px; border-radius: 999px;
-    font-weight: 600; text-decoration: none;
-  }
-  .download-alt:hover { border-color: var(--accent); }
-  .download:focus-visible, .download-alt:focus-visible, .toggle button:focus-visible {
-    outline: 3px solid var(--fg); outline-offset: 2px;
-  }
-  .note {
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    padding: 12px 14px; font-size: .95rem; color: var(--muted);
-  }
-  ol, ul { padding-left: 1.3em; }
-  code {
-    font-size: .9em; background: var(--card); border: 1px solid var(--line);
-    border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere;
-  }
-  footer { margin-top: 40px; color: var(--muted); font-size: .9rem; }
-  a { color: var(--accent); }
-  html[data-lang="en"] [data-l="ru"], html[data-lang="ru"] [data-l="en"] { display: none; }
-</style>
+
+    :root[data-ether-theme='night'] {
+      color-scheme: dark;
+      --bg: #181c1b;
+      --surface: rgba(34, 39, 38, 0.76);
+      --surface-strong: rgba(42, 48, 47, 0.90);
+      --header-bg: rgba(28, 32, 31, 0.84);
+      --text: #c9d1cd;
+      --muted: #98a29d;
+      --faint: #737d78;
+      --line: rgba(255, 255, 255, 0.13);
+      --line-hover: rgba(255, 255, 255, 0.165);
+      --glass-edge: rgba(255, 255, 255, 0.08);
+      --glass-sheen: linear-gradient(155deg, rgba(50, 56, 54, 0.74) 0%, rgba(30, 35, 34, 0.82) 100%);
+      --card-grain:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)' opacity='.038'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.032' stroke-width='1'%3E%3Cpath d='M-20 42c60-28 115 34 185 4s85-22 105 8'/%3E%3Cpath d='M-20 118c72-32 125 38 190 6s75-24 95 10'/%3E%3Cpath d='M-20 190c64-26 118 32 182 4s82-20 100 8'/%3E%3C/g%3E%3C/svg%3E");
+      --accent: #5aa985;
+      --accent-2: #c99a79;
+      --accent-ink: #e5eee9;
+      --btn-primary-bg: linear-gradient(135deg, #2d7a5b, #3c926e);
+      --btn-primary-ink: #e5eee9;
+      --snow-a: rgba(220, 236, 240, 0.68);
+      --snow-b: rgba(178, 214, 224, 0.56);
+      --snow-c: rgba(242, 248, 250, 0.78);
+      --snow-stroke: rgba(210, 234, 242, 0.52);
+      --blob-a: rgba(82, 188, 141, 0.065);
+      --blob-b: rgba(220, 160, 118, 0.05);
+      --card-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+      --code-bg: rgba(255, 255, 255, 0.065);
+      --warn-bg: rgba(201, 154, 121, 0.10);
+      --warn-border: rgba(201, 154, 121, 0.26);
+      --warn-text: #d7b9a1;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 18px; scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.25s ease;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 85% 60% at 12% 8%, var(--blob-a), transparent 62%),
+        radial-gradient(ellipse 75% 60% at 88% 88%, var(--blob-b), transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='680' height='680' viewBox='0 0 680 680'%3E%3Cg fill='none' stroke='%236fa88d' stroke-opacity='.065' stroke-width='1.35'%3E%3Cpath d='M-30 110c145-75 260 95 405 15s205-60 335 20'/%3E%3Cpath d='M-30 220c165-85 280 110 420 20s195-70 320 15'/%3E%3Cpath d='M-30 340c150-70 290 105 430 10s185-65 310 25'/%3E%3Cpath d='M-30 460c175-95 275 115 415 20s200-55 325 15'/%3E%3Cpath d='M-30 575c155-75 285 95 425 5s190-60 315 20'/%3E%3Cpath d='M160-20c75 160-85 290-10 450s80 160-10 270'/%3E%3Cpath d='M510-20c-65 155 95 275 15 435s-75 170 5 285'/%3E%3C/g%3E%3C/svg%3E") center / 680px 680px repeat;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    html[data-lang='en'] [data-l='ru'],
+    html[data-lang='ru'] [data-l='en'] { display: none !important; }
+
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 36px); }
+
+    .site-header {
+      position: sticky;
+      top: 14px;
+      z-index: 60;
+      margin: 14px auto 0;
+      max-width: 1120px;
+      padding: 0 clamp(12px, 3vw, 36px);
+    }
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 4px;
+      background: var(--header-bg);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-edge);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.94rem;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover { color: var(--accent); }
+    .back-accent { color: var(--accent); font-weight: 700; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .lang-toggle button[aria-pressed='true'] {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .ctrl-btn:hover { border-color: var(--line-hover); background: var(--surface-strong); }
+    .ctrl-btn.is-primary {
+      background: var(--btn-primary-bg);
+      border-color: transparent;
+      color: var(--btn-primary-ink);
+    }
+    .ctrl-btn.is-primary:hover { filter: brightness(1.06); }
+
+    main.page { padding: 22px 0 18px; display: grid; gap: 18px; }
+
+    .hero {
+      position: relative;
+      border-radius: 4px;
+      padding: clamp(24px, 3.6vw, 40px);
+      background: var(--glass-sheen);
+      background-image: var(--card-grain), var(--glass-sheen);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-edge);
+      overflow: hidden;
+    }
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 14px;
+      justify-items: start;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 2px;
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.024em;
+      text-wrap: balance;
+    }
+    .pitch {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 66ch;
+      text-wrap: pretty;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 19px;
+      border-radius: 3px;
+      font-weight: 800;
+      font-size: 0.89rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: filter 0.2s ease, border-color 0.2s ease;
+    }
+    .btn.primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
+      box-shadow: 0 8px 20px rgba(29, 138, 94, 0.22);
+    }
+    .btn.primary:hover { filter: brightness(1.06); }
+    .btn.secondary {
+      background: var(--surface-strong);
+      border-color: var(--line);
+      color: var(--text);
+    }
+    .btn.secondary:hover { border-color: var(--line-hover); }
+
+    .release-meta {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+    .release-meta a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .callout-warn {
+      padding: 13px 16px;
+      border-radius: 3px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 0.87rem;
+      line-height: 1.54;
+      text-wrap: pretty;
+    }
+    .callout-warn strong { color: inherit; font-weight: 800; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      border-radius: 4px;
+      padding: 20px;
+      background-color: var(--surface);
+      background-image: var(--card-grain), var(--glass-sheen);
+      background-size: 220px 220px, 100% 100%;
+      border: 1px solid var(--line);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-edge);
+      display: grid;
+      gap: 12px;
+    }
+    .card h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+    .card a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.8em;
+      padding: 1px 6px;
+      border-radius: 2px;
+      background: var(--code-bg);
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .steps li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.52;
+      text-wrap: pretty;
+    }
+    .step-num {
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 2px;
+      background: rgba(29, 138, 94, 0.14);
+      border: 1px solid rgba(29, 138, 94, 0.28);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .steps strong { color: var(--text); }
+
+    .site-footer {
+      margin: 28px auto 40px;
+      padding: 16px 20px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-edge);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .site-footer p { margin: 0; line-height: 1.55; text-wrap: pretty; }
+    .site-footer a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 760px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .header-bar { padding: 8px 10px; gap: 6px; }
+      .back-link { font-size: 0.84rem; }
+      .back-sub { display: none; }
+      .ctrl-btn { padding: 6px 9px; font-size: 0.74rem; }
+      .card { padding: 16px; }
+      .site-footer { padding: 14px 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>VK Saver</h1>
-    <div class="toggle" role="group" aria-label="Language">
-      <button type="button" data-set="ru" aria-pressed="true">RU</button>
-      <button type="button" data-set="en" aria-pressed="false">EN</button>
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="back-link" href="https://vaas1k.duckdns.org/#vk-saver">
+        <span aria-hidden="true">←</span>
+        <span>vaas1k<span class="back-sub back-accent">.duckdns.org</span></span>
+      </a>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-set="ru" aria-pressed="true">RU</button>
+          <button type="button" data-set="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="ctrl-btn" id="ether-theme-toggle" aria-pressed="false">🌙 Ночь</button>
+        <a class="ctrl-btn is-primary" href="https://github.com/vaas1k/vk-saver" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
     </div>
   </header>
 
-  <p class="pitch" data-l="ru">Делает архив данных ВКонтакте пригодным для чтения без интернета — на Windows и macOS.</p>
-  <p class="pitch" data-l="en">Makes your VK data archive readable offline on Windows and macOS.</p>
+  <main class="wrap page">
+    <section class="hero">
+      <canvas class="hero-canvas" data-snow-canvas aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <span class="eyebrow">Windows · macOS arm64 · MIT</span>
+        <h1>VK Saver</h1>
+        <p class="pitch" data-l="ru">Делает архив данных ВКонтакте пригодным для чтения без интернета — на Windows и macOS.</p>
+        <p class="pitch" data-l="en">Makes your VK data archive readable offline on Windows and macOS.</p>
+        <div class="cta-row" data-l="ru">
+          <a class="btn primary" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver-setup.exe">Windows 10/11 (4,5&nbsp;МБ)</a>
+          <a class="btn primary" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver-macos-arm64.dmg">macOS Apple Silicon (7&nbsp;МБ)</a>
+          <a class="btn secondary" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver.exe">Portable .exe (16&nbsp;МБ)</a>
+        </div>
+        <div class="cta-row" data-l="en">
+          <a class="btn primary" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver-setup.exe">Windows 10/11 (4.5&nbsp;MB)</a>
+          <a class="btn primary" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver-macos-arm64.dmg">macOS Apple Silicon (7&nbsp;MB)</a>
+          <a class="btn secondary" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver.exe">Portable .exe (16&nbsp;MB)</a>
+        </div>
+        <p class="release-meta" data-l="ru">Актуальный релиз <code>v1.1.1</code> и контрольные суммы <code>SHA256SUMS.txt</code>: <a href="https://github.com/vaas1k/vk-saver/releases/latest">GitHub Releases</a>.</p>
+        <p class="release-meta" data-l="en">Latest release <code>v1.1.1</code> and <code>SHA256SUMS.txt</code> checksums: <a href="https://github.com/vaas1k/vk-saver/releases/latest">GitHub Releases</a>.</p>
+      </div>
+    </section>
 
-  <div class="downloads" data-l="ru">
-    <a class="download" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver-setup.exe">Windows 10/11 (4,5 МБ)</a>
-    <a class="download" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver-macos-arm64.dmg">macOS Apple Silicon (7 МБ)</a>
-    <a class="download-alt" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver.exe">Portable .exe (16 МБ)</a>
-  </div>
-  <div class="downloads" data-l="en">
-    <a class="download" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver-setup.exe">Windows 10/11 (4.5 MB)</a>
-    <a class="download" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver-macos-arm64.dmg">macOS Apple Silicon (7 MB)</a>
-    <a class="download-alt" href="https://github.com/vaas1k/vk-saver/releases/download/v1.1.1/vk-saver.exe">Portable .exe (16 MB)</a>
-  </div>
+    <div class="callout-warn" data-l="ru">
+      Файлы не подписаны коммерческими сертификатами: в Windows SmartScreen нажмите <strong>«Подробнее» → «Выполнить в любом случае»</strong>; на macOS при блокировке Gatekeeper выполните <code>xattr -cr /Applications/vk-saver.app</code>.
+    </div>
+    <div class="callout-warn" data-l="en">
+      Binaries are unsigned: on Windows SmartScreen click <strong>More info → Run anyway</strong>; on macOS, if Gatekeeper blocks launch, run <code>xattr -cr /Applications/vk-saver.app</code>.
+    </div>
 
-  <p data-l="ru">Актуальный релиз <code>v1.1.1</code> и контрольные суммы <code>SHA256SUMS.txt</code>: <a href="https://github.com/vaas1k/vk-saver/releases/latest">GitHub Releases</a>.</p>
-  <p data-l="en">Latest release <code>v1.1.1</code> and <code>SHA256SUMS.txt</code> checksums: <a href="https://github.com/vaas1k/vk-saver/releases/latest">GitHub Releases</a>.</p>
+    <div class="grid-2">
+      <section class="card">
+        <h2 data-l="ru">Как это работает</h2>
+        <h2 data-l="en">How it works</h2>
+        <p data-l="ru">По запросу ВКонтакте выдаёт архив ваших данных: HTML-страницы с перепиской и фотографиями. Сами фото и голосовые сообщения в нём лежат ссылками на серверы ВК, которые со временем перестают открываться. VK Saver скачивает файлы по этим ссылкам, складывает рядом со страницами и переписывает ссылки на локальные копии. Программа не входит в аккаунт, не спрашивает логин, пароль или токен — всё работает локально на вашем компьютере.</p>
+        <p data-l="en">When you request your VK data archive, VK exports HTML pages referencing photos and voice messages hosted on VK servers—links that eventually break. VK Saver downloads those files alongside the HTML pages and rewrites the links to point to local copies. It never logs in and never asks for your password or token; everything stays on your computer.</p>
+      </section>
 
-  <div class="note" data-l="ru">
-    Файлы не подписаны коммерческими сертификатами:
-    в Windows SmartScreen нажмите <strong>«Подробнее» → «Выполнить в любом случае»</strong>;
-    на macOS при блокировке Gatekeeper выполните <code>xattr -cr /Applications/vk-saver.app</code>.
-  </div>
-  <div class="note" data-l="en">
-    Binaries are unsigned:
-    on Windows SmartScreen click <strong>More info → Run anyway</strong>;
-    on macOS, if Gatekeeper blocks launch, run <code>xattr -cr /Applications/vk-saver.app</code>.
-  </div>
+      <section class="card">
+        <h2 data-l="ru">Как вернуть всё назад</h2>
+        <h2 data-l="en">Restoring originals</h2>
+        <p data-l="ru">Исходные HTML-страницы сохраняются без изменений в <code>vk-saver/originals/</code>. Кнопка <strong>«Вернуть исходные страницы»</strong> на экране «Готово» восстанавливает их на место; скачанные файлы при этом остаются на диске.</p>
+        <p data-l="en">Original HTML pages are preserved untouched in <code>vk-saver/originals/</code>. Use the restore button on the Done screen to put them back while keeping your downloaded media files.</p>
+      </section>
+    </div>
 
-  <h2 data-l="ru">Как это работает</h2>
-  <h2 data-l="en">How it works</h2>
-  <p data-l="ru">По запросу ВКонтакте выдаёт архив ваших данных: HTML-страницы с перепиской и фотографиями. Сами фото и голосовые сообщения в нём лежат ссылками на серверы ВК, которые со временем перестают открываться. VK Saver скачивает файлы по этим ссылкам, складывает рядом со страницами и переписывает ссылки на локальные копии. Программа не входит в аккаунт, не спрашивает логин, пароль или токен — всё работает локально на вашем компьютере.</p>
-  <p data-l="en">When you request your VK data archive, VK exports HTML pages referencing photos and voice messages hosted on VK servers—links that eventually break. VK Saver downloads those files alongside the HTML pages and rewrites the links to point to local copies. It never logs in and never asks for your password or token; everything stays on your computer.</p>
+    <section class="card">
+      <h2 data-l="ru">Как пользоваться</h2>
+      <h2 data-l="en">How to use</h2>
+      <ol class="steps" data-l="ru">
+        <li><span class="step-num">1</span><span>Запросите архив данных во ВКонтакте по инструкции <a href="https://vk.ru/faq18145?lang=ru">vk.ru/faq18145</a> (отметьте сообщения и фотографии). Распаковывать ZIP необязательно.</span></li>
+        <li><span class="step-num">2</span><span>Скачайте и запустите VK Saver для своей системы (Windows или macOS arm64).</span></li>
+        <li><span class="step-num">3</span><span>Нажмите <strong>«Выбрать ZIP»</strong> (или <strong>«Выбрать папку»</strong>, если архив уже распакован).</span></li>
+        <li><span class="step-num">4</span><span>На экране <strong>«Что найдено»</strong> отметьте нужные чаты (доступны фильтры «Все / Личные / Беседы»).</span></li>
+        <li><span class="step-num">5</span><span>Нажмите <strong>«Скачать»</strong>. Процесс можно остановить и продолжить позже кнопкой <strong>«Докачать»</strong>.</span></li>
+        <li><span class="step-num">6</span><span>На экране <strong>«Готово»</strong> нажмите <strong>«Открыть архив в браузере»</strong>. Список нескачиваемых видео и документов лежит в <code>vk-saver/report.html</code>.</span></li>
+      </ol>
+      <ol class="steps" data-l="en">
+        <li><span class="step-num">1</span><span>Request your VK data archive via <a href="https://vk.ru/faq18145?lang=en">vk.ru/faq18145</a> (select messages and photos). You don't need to unzip it first.</span></li>
+        <li><span class="step-num">2</span><span>Download and launch VK Saver for Windows or macOS (Apple Silicon).</span></li>
+        <li><span class="step-num">3</span><span>Click <strong>Select ZIP</strong> (or <strong>Select folder</strong> if already extracted).</span></li>
+        <li><span class="step-num">4</span><span>Review the discovered file count and size, and pick which chats to download.</span></li>
+        <li><span class="step-num">5</span><span>Click <strong>Download</strong>. You can pause anytime and resume later.</span></li>
+        <li><span class="step-num">6</span><span>Open the offline archive right in your browser. Videos and documents are listed with links in <code>vk-saver/report.html</code>.</span></li>
+      </ol>
+    </section>
 
-  <h2 data-l="ru">Как пользоваться</h2>
-  <h2 data-l="en">How to use</h2>
-  <ol data-l="ru">
-    <li>Запросите архив данных во ВКонтакте по инструкции <a href="https://vk.ru/faq18145?lang=ru">vk.ru/faq18145</a> (отметьте сообщения и фотографии). Распаковывать ZIP необязательно.</li>
-    <li>Скачайте и запустите VK Saver для своей системы (Windows или macOS arm64).</li>
-    <li>Нажмите <strong>«Выбрать ZIP»</strong> (или <strong>«Выбрать папку»</strong>, если архив уже распакован).</li>
-    <li>На экране <strong>«Что найдено»</strong> отметьте нужные чаты (доступны фильтры «Все / Личные / Беседы»).</li>
-    <li>Нажмите <strong>«Скачать»</strong>. Процесс можно остановить и продолжить позже кнопкой <strong>«Докачать»</strong>.</li>
-    <li>На экране <strong>«Готово»</strong> нажмите <strong>«Открыть архив в браузере»</strong>. Список нескачиваемых видео и документов лежит в <code>vk-saver/report.html</code>.</li>
-  </ol>
-  <ol data-l="en">
-    <li>Request your VK data archive via <a href="https://vk.ru/faq18145?lang=en">vk.ru/faq18145</a> (select messages and photos). You don't need to unzip it first.</li>
-    <li>Download and launch VK Saver for Windows or macOS (Apple Silicon).</li>
-    <li>Click <strong>Select ZIP</strong> (or <strong>Select folder</strong> if already extracted).</li>
-    <li>Review the discovered file count and size, and pick which chats to download.</li>
-    <li>Click <strong>Download</strong>. You can pause anytime and resume later.</li>
-    <li>Open the offline archive right in your browser. Videos and documents are listed with links in <code>vk-saver/report.html</code>.</li>
-  </ol>
+    <footer class="site-footer">
+      <p data-l="ru">Исходный код: <a href="https://github.com/vaas1k/vk-saver">github.com/vaas1k/vk-saver</a> · Лицензия: <a href="https://github.com/vaas1k/vk-saver/blob/main/LICENSE">MIT</a> · <a href="https://github.com/vaas1k/vk-saver/blob/main/THIRD-PARTY-NOTICES.md">Сторонние лицензии</a> · Каталог: <a href="https://vaas1k.duckdns.org/">vaas1k.duckdns.org</a></p>
+      <p data-l="en">Source code: <a href="https://github.com/vaas1k/vk-saver">github.com/vaas1k/vk-saver</a> · License: <a href="https://github.com/vaas1k/vk-saver/blob/main/LICENSE">MIT</a> · <a href="https://github.com/vaas1k/vk-saver/blob/main/THIRD-PARTY-NOTICES.md">Third-party notices</a> · Catalog: <a href="https://vaas1k.duckdns.org/">vaas1k.duckdns.org</a></p>
+    </footer>
+  </main>
 
-  <h2 data-l="ru">Как вернуть всё назад</h2>
-  <h2 data-l="en">Restoring originals</h2>
-  <p data-l="ru">Исходные HTML-страницы сохраняются без изменений в <code>vk-saver/originals/</code>. Кнопка <strong>«Вернуть исходные страницы»</strong> на экране «Готово» восстанавливает их на место; скачанные файлы при этом остаются на диске.</p>
-  <p data-l="en">Original HTML pages are preserved untouched in <code>vk-saver/originals/</code>. Use the restore button on the Done screen to put them back while keeping your downloaded media files.</p>
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('ether-theme-toggle');
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  <footer>
-    <p data-l="ru">Исходный код: <a href="https://github.com/vaas1k/vk-saver">github.com/vaas1k/vk-saver</a> · Лицензия: <a href="https://github.com/vaas1k/vk-saver/blob/main/LICENSE">MIT</a> · <a href="https://github.com/vaas1k/vk-saver/blob/main/THIRD-PARTY-NOTICES.md">Сторонние лицензии</a></p>
-    <p data-l="en">Source code: <a href="https://github.com/vaas1k/vk-saver">github.com/vaas1k/vk-saver</a> · License: <a href="https://github.com/vaas1k/vk-saver/blob/main/LICENSE">MIT</a> · <a href="https://github.com/vaas1k/vk-saver/blob/main/THIRD-PARTY-NOTICES.md">Third-party notices</a></p>
-  </footer>
-</main>
-<script>
-  function setLang(l) {
-    document.documentElement.lang = l;
-    document.documentElement.dataset.lang = l;
-    document.querySelectorAll('.toggle button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.set === l));
-    });
-  }
-  document.querySelectorAll('.toggle button').forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.dataset.set); });
-  });
-  setLang((navigator.language || 'ru').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');
-</script>
+      function syncThemeBtn() {
+        if (!themeBtn) { return; }
+        var isNight = html.getAttribute('data-ether-theme') === 'night';
+        var isRu = html.dataset.lang === 'ru';
+        themeBtn.setAttribute('aria-pressed', isNight ? 'true' : 'false');
+        themeBtn.textContent = isNight
+          ? (isRu ? '☀️ День' : '☀️ Light')
+          : (isRu ? '🌙 Ночь' : '🌙 Dark');
+      }
+
+      function setLang(l) {
+        html.lang = l;
+        html.dataset.lang = l;
+        document.querySelectorAll('.lang-toggle button').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.dataset.set === l));
+        });
+        syncThemeBtn();
+      }
+
+      document.querySelectorAll('.lang-toggle button').forEach(function (b) {
+        b.addEventListener('click', function () { setLang(b.dataset.set); });
+      });
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = html.getAttribute('data-ether-theme') === 'night' ? 'day' : 'night';
+          html.setAttribute('data-ether-theme', next);
+          try { localStorage.setItem('vaas1k_ether_theme', next); } catch (e) {}
+          syncThemeBtn();
+          window.dispatchEvent(new CustomEvent('vaas-theme-change'));
+        });
+      }
+
+      setLang(html.dataset.lang || 'ru');
+
+      document.querySelectorAll('canvas[data-snow-canvas]').forEach(function (canvas) {
+        var ctx = canvas.getContext('2d');
+        if (!ctx) { return; }
+        var count = window.innerWidth < 768 ? 20 : 34;
+        var w = 0, h = 0, clock = 0, lastTick = 0, lastFrame = 0, visible = true;
+
+        function paletteColors() {
+          var st = getComputedStyle(html);
+          return {
+            snowA: (st.getPropertyValue('--snow-a') || 'rgba(98, 152, 148, 0.62)').trim(),
+            snowB: (st.getPropertyValue('--snow-b') || 'rgba(126, 168, 186, 0.56)').trim(),
+            snowC: (st.getPropertyValue('--snow-c') || 'rgba(255, 255, 255, 0.88)').trim(),
+            snowStroke: (st.getPropertyValue('--snow-stroke') || 'rgba(74, 124, 122, 0.45)').trim()
+          };
+        }
+
+        var colors = paletteColors();
+        window.addEventListener('vaas-theme-change', function () {
+          colors = paletteColors();
+          draw();
+        });
+
+        var particles = [];
+        for (var i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random(),
+            y: Math.random(),
+            radius: 4.5 + (i % 6) * 1.3,
+            speed: 2.4 + (i % 5) * 0.8,
+            rotSpeed: (i % 2 === 0 ? 1 : -1) * (0.044 + (i % 4) * 0.016),
+            driftAmp: 12 + (i % 4) * 6,
+            phase: i * 1.7,
+            kind: i % 3 === 0 ? 'flurry' : 'flake',
+            tone: i % 3
+          });
+        }
+
+        function resize() {
+          var host = canvas.parentElement || document.body;
+          var ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+          w = host.clientWidth || window.innerWidth;
+          h = host.clientHeight || window.innerHeight;
+          canvas.width = Math.round(w * ratio);
+          canvas.height = Math.round(h * ratio);
+          ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        }
+
+        function drawSnowflake(x, y, r, angle, color, strokeColor, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(angle);
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = strokeColor;
+          ctx.fillStyle = color;
+          ctx.lineCap = 'round';
+          ctx.lineWidth = Math.max(1, r * 0.14);
+          var barbStart = r * 0.62;
+          var barbLen = r * 0.3;
+          for (var arm = 0; arm < 6; arm++) {
+            ctx.save();
+            ctx.rotate(arm * (Math.PI / 3));
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -r);
+            ctx.moveTo(0, -barbStart);
+            ctx.lineTo(-barbLen * 0.72, -(barbStart + barbLen * 0.68));
+            ctx.moveTo(0, -barbStart);
+            ctx.lineTo(barbLen * 0.72, -(barbStart + barbLen * 0.68));
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.beginPath();
+          ctx.arc(0, 0, Math.max(1.2, r * 0.18), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function draw() {
+          if (!w || !h) { return; }
+          ctx.clearRect(0, 0, w, h);
+          var t = clock / 1000;
+          var cList = [colors.snowA, colors.snowB, colors.snowC];
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            var px = ((p.x * w + Math.sin(t * 0.11 + p.phase) * p.driftAmp + t * 1.0) % (w + 40)) - 20;
+            if (px < -20) { px += w + 40; }
+            var py = ((p.y * h + t * p.speed) % (h + 40)) - 20;
+            if (p.kind === 'flurry') {
+              ctx.save();
+              ctx.globalAlpha = 0.42 + 0.24 * Math.sin(t * 0.24 + p.phase);
+              ctx.fillStyle = cList[p.tone];
+              ctx.beginPath();
+              ctx.arc(px, py, 2 + (i % 3) * 0.85, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            } else {
+              drawSnowflake(px, py, p.radius, t * p.rotSpeed + p.phase, cList[p.tone], colors.snowStroke, 0.58 + 0.16 * Math.sin(t * 0.18 + p.phase));
+            }
+          }
+        }
+
+        function frame(now) {
+          requestAnimationFrame(frame);
+          if (!visible || reduceMotion) { return; }
+          if (now - lastFrame < 41) { return; }
+          lastFrame = now;
+          var dt = lastTick ? Math.min(80, now - lastTick) : 16;
+          lastTick = now;
+          clock += dt;
+          draw();
+        }
+
+        resize();
+        draw();
+        window.addEventListener('resize', resize, { passive: true });
+        document.addEventListener('visibilitychange', function () {
+          visible = !document.hidden;
+          if (!visible) { lastTick = 0; }
+        });
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            visible = entries[0] && entries[0].isIntersecting && !document.hidden;
+            if (!visible) { lastTick = 0; }
+          }, { threshold: 0.02 }).observe(canvas);
+        }
+        if (!reduceMotion) { requestAnimationFrame(frame); }
+      });
+    })();
+  </script>
 </body>
 </html>
